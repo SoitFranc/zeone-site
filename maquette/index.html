@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Votre maquette – Zeone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;600;800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);transition:background .4s,color .4s}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* trois styles : chaleureux, épuré, sombre */
+body.s1{--bg:#FBF6EE;--ink:#2B211A;--soft:#6F6157;--acc:#B4532A;--card:#fff;--line:#E7DCCB;--head:Fraunces,Georgia,serif;--rad:18px}
+body.s2{--bg:#F5F7F8;--ink:#10202B;--soft:#5A6B76;--acc:#0E7C86;--card:#fff;--line:#DCE3E7;--head:Manrope,system-ui,sans-serif;--rad:10px}
+body.s3{--bg:#12141A;--ink:#F1EFEA;--soft:#A3A7B3;--acc:#E8B04A;--card:#1B1E27;--line:#2B2F3B;--head:"Space Grotesk",system-ui,sans-serif;--rad:4px}
+
+.zbar{position:sticky;top:0;z-index:20;background:#100D2E;color:#ECE9F7;font:600 14px/1.3 Manrope,sans-serif;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px clamp(14px,4vw,32px)}
+.zbar b{color:#F2D28B}
+.zbar .st{display:flex;gap:6px}
+.zbar button{font:inherit;color:#ECE9F7;background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
+.zbar button[aria-pressed=true]{background:#F2D28B;color:#100D2E}
+
+.wrap{max-width:1080px;margin:auto;padding:0 clamp(18px,5vw,40px)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.01em}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{font:600 1.25rem var(--head)}
+.brand img{max-height:52px}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:99px}
+body.s3 .call{color:#12141A}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,60px);align-items:center;padding:clamp(28px,6vw,72px) 0}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:600}
+.hero p{margin-top:18px;color:var(--soft);font-size:1.1rem;max-width:46ch}
+.hero .ctas{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.ghost{display:inline-flex;padding:12px 20px;border-radius:99px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.pic{aspect-ratio:4/5;border-radius:var(--rad);overflow:hidden;background:linear-gradient(135deg,var(--acc),var(--line))}
+.pic img{width:100%;height:100%;object-fit:cover}
+body.s2 .hero{grid-template-columns:1fr;text-align:center}
+body.s2 .hero p{margin-inline:auto}body.s2 .hero .ctas{justify-content:center}
+body.s2 .pic{aspect-ratio:21/9;order:2}
+body.s3 .hero h1{text-transform:uppercase;letter-spacing:.01em}
+
+section{padding:clamp(36px,6vw,72px) 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--soft);font-size:.96rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px)}
+.about p{color:var(--soft)}
+.about p+p{margin-top:14px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal img{aspect-ratio:1;object-fit:cover;border-radius:var(--rad);width:100%}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center}
+.contact .big{font:600 clamp(1.6rem,4vw,2.6rem) var(--head);color:var(--acc);text-decoration:none}
+iframe{width:100%;height:300px;border:0;border-radius:var(--rad)}
+footer{padding:28px 0 90px;color:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:15}
+.zcta{background:#100D2E;color:#ECE9F7;text-align:center;padding:34px 20px;font-family:Manrope,sans-serif}
+.zcta h2{font:800 1.5rem Manrope,sans-serif;margin-bottom:8px;color:#fff}
+.zcta a{color:#F2D28B;font-weight:800}
+.msg{min-height:70vh;display:grid;place-items:center;text-align:center;padding:40px}
+@media (max-width:760px){.hero,.about,.contact{grid-template-columns:1fr}.pic{aspect-ratio:16/10}.gal{grid-template-columns:1fr 1fr}header.top .call{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+</style>
+</head>
+<body class="s1">
+<div class="zbar">
+  <span>Maquette préparée pour vous par <b>Zeone</b></span>
+  <span class="st" role="group" aria-label="Choisir un style">
+    <button type="button" data-s="s1" aria-pressed="true">Chaleureux</button>
+    <button type="button" data-s="s2" aria-pressed="false">Épuré</button>
+    <button type="button" data-s="s3" aria-pressed="false">Sombre</button>
+  </span>
+</div>
+<main id="app"><div class="msg"><p>Chargement de votre maquette…</p></div></main>
+<div class="zcta" id="zcta" hidden>
+  <h2>Cette maquette vous plaît ?</h2>
+  <p>Répondez à mon email, ou appelez le <a href="tel:+33689502366">06 89 50 23 66</a>. Tout se change : textes, photos, couleurs.</p>
+  <p style="margin-top:8px;font-size:.9rem;opacity:.75">Les textes et les photos viennent de votre site actuel. <a href="https://zeone.net">zeone.net</a></p>
+</div>
+<script>
+(function(){
+var SUPA='https://chsdbrrlrfbcrqzhputv.supabase.co',KEY='sb_publishable_EuGOAk_CKatF_QWtJcHfQw_pjf7JE4g';
+var app=document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function https(u){return /^https:\/\//.test(u||'')?u:''}
+function dec(x){var t=document.createElement('textarea');t.innerHTML=String(x==null?'':x);return t.value.replace(/\s+/g,' ').trim()}
+document.querySelectorAll('.zbar button').forEach(function(b){b.addEventListener('click',function(){
+  document.body.className=b.dataset.s;document.querySelectorAll('.zbar button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+var token=(location.search.match(/[?&]m=([A-Za-z0-9]{8,40})/)||[])[1];
+if(!token){app.innerHTML='<div class="msg"><p>Ce lien de maquette est incomplet. Écrivez à zeonevolution@proton.me.</p></div>';return}
+fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})})
+.then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.nom)throw 0;
+  d.description=dec(d.description);d.titres=(d.titres||[]).map(dec);d.textes=(d.textes||[]).map(dec);
+  document.title=d.nom+' – maquette';
+  var tel=d.tel||'',telHref='tel:'+tel.replace(/[^0-9+]/g,''),M=d.metier||'',Mm=M.charAt(0).toUpperCase()+M.slice(1);
+  var photo=https(d.image)||https((d.photos||[])[0]);
+  var services=(d.titres||[]).slice(0,6);
+  if(services.length<3)services=['Un travail soigné','Des conseils honnêtes','Un devis clair et rapide'];
+  var textes=(d.textes||[]);
+  var intro=d.description||(Mm+' à '+d.ville+'. Un savoir-faire reconnu, un accueil simple, et un vrai suivi.');
+  var gal=(d.photos||[]).map(https).filter(Boolean).filter(function(u){return u!==photo}).slice(0,6);
+  var carte='https://maps.google.com/maps?q='+encodeURIComponent(d.nom+' '+d.ville)+'&output=embed';
+  var call=tel?'<a class="call" href="'+esc(telHref)+'">Appeler le '+esc(tel)+'</a>':'';
+  app.innerHTML=
+  '<div class="wrap">'+
+   '<header class="top"><div class="brand">'+(https(d.logo)?'<img src="'+esc(d.logo)+'" alt="'+esc(d.nom)+'" onerror="this.replaceWith(document.createTextNode(this.alt))">':esc(d.nom))+'</div>'+call+'</header>'+
+   '<div class="hero"><div><h1>'+esc(d.nom)+'</h1><p>'+esc(intro)+'</p><div class="ctas">'+call+'<a class="ghost" href="#contact">Nous trouver</a></div></div>'+
+    '<div class="pic">'+(photo?'<img src="'+esc(photo)+'" alt="" onerror="this.remove()">':'')+'</div></div>'+
+   '<section><h2>Nos services</h2><div class="cards">'+
+     services.map(function(t){return '<div class="card"><h3>'+esc(t)+'</h3><p>Demandez un devis ou un conseil. Réponse rapide.</p></div>'}).join('')+'</div></section>'+
+   (textes.length?'<section><h2>À propos</h2><div class="about"><div>'+textes.slice(0,2).map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div><div>'+(textes[2]?'<p>'+esc(textes[2])+'</p>':'<p>Une entreprise de '+esc(d.ville)+', proche de ses clients.</p>')+'</div></div></section>':'')+
+   (gal.length>=2?'<section><h2>En images</h2><div class="gal">'+gal.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div></section>':'')+
+   '<section id="contact"><h2>Contact</h2><div class="contact"><div><p>'+esc(d.nom)+'<br>'+esc(d.ville)+'</p>'+(tel?'<p style="margin-top:14px"><a class="big" href="'+esc(telHref)+'">'+esc(tel)+'</a></p>':'')+'</div><iframe src="'+esc(carte)+'" loading="lazy" title="Carte"></iframe></div></section>'+
+   '<footer>© '+new Date().getFullYear()+' '+esc(d.nom)+' · '+esc(d.ville)+'</footer>'+
+  '</div>'+(tel?'<a class="call fab" href="'+esc(telHref)+'">Appeler</a>':'');
+  document.getElementById('zcta').hidden=false;
+}).catch(function(){app.innerHTML='<div class="msg"><p>Cette maquette est introuvable. Écrivez à zeonevolution@proton.me.</p></div>'});
+})();
+</script>
+</body>
+</html>
