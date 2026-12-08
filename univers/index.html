@@ -1013,7 +1013,8 @@ function zGlyph(cv, kind, t, color, energy) {
     { id: '06', name: 'Collysio', kind: L('Jeu multijoueur 3D', '3D multiplayer game'), status: L('En ligne', 'Live'), url: 'http://collysio.com/', dom: 'collysio.com', desc: L('Un jeu multijoueur en 3D dans le navigateur : incarnez un gladiateur dans le hall d’un Colisée peuplé de héros mythologiques.', 'A 3D multiplayer game in the browser: play a gladiator in the hall of a Colosseum filled with mythological heroes.'), glow: '#FFB870', algo: L('Arène · collisions élastiques', 'Arena · elastic collisions') },
     { id: '07', name: 'Algorhythm', kind: L('Instrument musical web', 'Web music instrument'), status: L('En ligne', 'Live'), url: 'http://algorhythm.space/', dom: 'algorhythm.space', desc: L('Un instrument génératif : des polygones tournent sur un cercle et chaque sommet joue une note. Composez des polyrythmes, enregistrez, exportez en MIDI.', 'A generative instrument: polygons spin on a circle and every vertex plays a note. Compose polyrhythms, record, export to MIDI.'), glow: '#9FD3FF', algo: L('Polyrythme 3 : 4 : 5 : 7', 'Polyrhythm 3 : 4 : 5 : 7') },
     { id: '08', name: 'Second Person', kind: L('Projet web', 'Web project'), status: L('Bientôt', 'Coming soon'), url: 'https://secondperson.online', dom: 'secondperson.online', desc: L('Un nouveau projet de l’univers Zeone, bientôt sur secondperson.online.', 'A new project of the Zeone universe, soon at secondperson.online.'), glow: '#E58BFF', algo: L('Interférences · deux sources', 'Interference · two sources') },
-    { id: '09', name: 'Arkadia', kind: L('Expérience créative', 'Creative experiment'), status: L('Bientôt', 'Coming soon'), url: 'https://arkadia-island.vercel.app', dom: 'arkadia-island.vercel.app', desc: L('100 citoyens fondateurs, une île méditerranéenne, 365 jours : la première expérience de philosophie et de création diffusée en direct.', '100 founding citizens, one Mediterranean island, 365 days: the first live-streamed philosophy and creativity experiment.'), glow: '#7FD6C8', algo: L('Île · 100 citoyens · 365 jours', 'Island · 100 citizens · 365 days') }
+    { id: '09', name: 'Arkadia', kind: L('Expérience créative', 'Creative experiment'), status: L('En ligne', 'Live'), url: 'https://arkadia-island.vercel.app', dom: 'arkadia-island.vercel.app', desc: L('100 citoyens fondateurs, une île méditerranéenne, 365 jours : la première expérience de philosophie et de création diffusée en direct.', '100 founding citizens, one Mediterranean island, 365 days: the first live-streamed philosophy and creativity experiment.'), glow: '#7FD6C8', algo: L('Île · 100 citoyens · 365 jours', 'Island · 100 citizens · 365 days') },
+    { id: '10', name: 'MoniteurSki', kind: L('Plateforme de réservation', 'Booking platform'), status: L('En ligne', 'Live'), url: 'https://moniteurski.fr', dom: 'moniteurski.fr', desc: L('Réservez un cours de ski ou de snowboard avec un moniteur diplômé indépendant, dans les stations françaises, et payez en ligne.', 'Book a ski or snowboard lesson with a certified independent instructor in French resorts, and pay online.'), glow: '#BFE6FF', algo: L('Neige · flocons de Koch', 'Snow · Koch snowflakes') }
   ];
   var NP = PROJ.length;
   function prep(cv) {
@@ -1235,6 +1236,24 @@ function zGlyph(cv, kind, t, color, energy) {
         a = k * 2.39996 + t * .00025 * (1 + act * .8); r = R * (.32 + (k % 10) * .045);
         c.fillStyle = 'rgba(255,222,150,' + (.35 + .5 * Math.abs(Math.sin(t * .001 + k))).toFixed(3) + ')';
         c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r * .8, 1.4, 0, 6.283); c.fill();
+      }
+      c.globalCompositeOperation = 'source-over';
+    },
+    function moniteurski(g, t, act) {
+      var c = g.c, R = g.R, cx = g.cx, cy = g.cy, k, a, x, y, r, sp = 1 + act * .8;
+      c.fillStyle = 'rgba(191,230,255,.12)'; c.beginPath();
+      c.moveTo(cx - R * .8, cy + R * .45); c.lineTo(cx - R * .25, cy - R * .35); c.lineTo(cx + R * .05, cy + R * .05);
+      c.lineTo(cx + R * .35, cy - R * .25); c.lineTo(cx + R * .8, cy + R * .45); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(244,241,233,.5)'; c.lineWidth = 1.2; c.beginPath();
+      for (k = 0; k <= 40; k++) { x = cx - R * .25 + k / 40 * R * .7; y = cy - R * .3 + k / 40 * R * .7 + Math.sin(k * .5 + t * .002 * sp) * R * .06; if (k) c.lineTo(x, y); else c.moveTo(x, y); }
+      c.stroke();
+      c.globalCompositeOperation = 'lighter';
+      for (k = 0; k < 70; k++) {
+        r = 1 + (k % 3) * .6; a = k * 2.39996;
+        x = cx + Math.cos(a) * R * (.15 + (k % 9) * .08) + Math.sin(t * .0007 + k) * 6;
+        y = cy - R * .8 + ((t * .03 * sp + k * 37) % (R * 1.6));
+        c.fillStyle = 'rgba(230,244,255,' + (.35 + .4 * Math.abs(Math.sin(k + t * .001))).toFixed(3) + ')';
+        c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
       }
       c.globalCompositeOperation = 'source-over';
     }
