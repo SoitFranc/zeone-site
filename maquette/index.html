@@ -7,7 +7,7 @@
 <title>Votre maquette – Zeone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;600;800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;600;800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -22,8 +22,8 @@ body.s3{--bg:#12141A;--ink:#F1EFEA;--soft:#A3A7B3;--acc:#E8B04A;--card:#1B1E27;-
 
 .zbar{position:sticky;top:0;z-index:20;background:#100D2E;color:#ECE9F7;font:600 14px/1.3 Manrope,sans-serif;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px clamp(14px,4vw,32px)}
 .zbar b{color:#F2D28B}
-.zbar .st{display:flex;gap:6px}
-.zbar button{font:inherit;color:#ECE9F7;background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
+.zbar .st{display:flex;flex-wrap:wrap;gap:6px}
+.zbar button{white-space:nowrap;font:inherit;color:#ECE9F7;background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
 .zbar button[aria-pressed=true]{background:#F2D28B;color:#100D2E}
 
 .wrap{max-width:1080px;margin:auto;padding:0 clamp(18px,5vw,40px)}
@@ -67,6 +67,42 @@ footer{padding:28px 0 90px;color:var(--soft);font-size:.9rem;border-top:1px soli
 .zcta a{color:#F2D28B;font-weight:800}
 .msg{min-height:70vh;display:grid;place-items:center;text-align:center;padding:40px}
 
+.accroche{font:600 1.05rem var(--head);color:var(--acc);margin-bottom:12px}
+.voeux{text-align:center}
+.voeux p{font:600 clamp(1.15rem,2.4vw,1.6rem)/1.5 var(--head)}
+.valeurs{margin-top:16px;font-weight:600;color:var(--ink)}
+[data-s=s5][hidden]{display:none}
+
+/* cinquième style : « À votre image ». Les couleurs et les polices viennent du site actuel du client. */
+body.s5{--bg:#F6F5F4;--ink:#3A2A2A;--soft:#5E5348;--acc:#5F2121;--card:#fff;--line:#E3DAD2;--head:"Playfair Display",Georgia,serif;--rad:3px;font-family:Lora,Georgia,serif;font-size:18px}
+body.s5{overflow-x:clip}
+body.s5 .call{border-radius:3px;letter-spacing:.03em;font-family:Manrope,sans-serif;font-weight:600}
+body.s5 .ghost{border-radius:3px;font-family:Manrope,sans-serif}
+body.s5 .brand{font-style:italic;font-weight:400;font-size:1.4rem;color:var(--acc)}
+body.s5 .hero{grid-template-columns:.75fr 1fr;text-align:center;position:relative}
+body.s5 .hero>div:first-child{order:2;position:relative;padding:clamp(20px,5vw,60px) 0}
+/* des rayons très légers derrière le titre : « que ta lumière rayonne » */
+body.s5 .hero>div:first-child::before{content:"";position:absolute;inset:-12% -6%;z-index:-1;
+  background:repeating-conic-gradient(from 0deg at 50% 46%,color-mix(in srgb,var(--acc) 9%,transparent) 0 .9deg,transparent .9deg 7.5deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 34%,#000 36%,transparent 100%);mask:radial-gradient(closest-side,transparent 34%,#000 36%,transparent 100%)}
+body.s5 .accroche{font:italic 400 clamp(1.3rem,2.6vw,1.9rem) var(--head);margin-bottom:6px}
+body.s5 .hero h1{font-weight:400;font-size:clamp(2.4rem,5.6vw,4.2rem);color:var(--acc)}
+body.s5 .hero p{margin-inline:auto}
+body.s5 .hero .ctas{justify-content:center}
+body.s5 .pic{aspect-ratio:3/4;border-radius:999px 999px 4px 4px;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--acc) 55%,transparent)}
+body.s5 section{border-top:0;text-align:center}
+body.s5 section h2{font-weight:400;color:var(--acc);font-size:clamp(1.8rem,3.6vw,2.8rem)}
+body.s5 section h2::after{content:"";display:block;width:54px;height:1px;background:var(--acc);margin:18px auto 0;opacity:.6}
+body.s5 .cards{gap:0 28px}
+body.s5 .card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 8px}
+body.s5 .card h3{font-weight:400;font-size:1.45rem;color:var(--acc);margin-bottom:10px}
+body.s5 .card p{font-size:1rem}
+body.s5 .about{grid-template-columns:1fr;max-width:64ch;margin:auto}
+body.s5 .voeux p{font:italic 400 clamp(1.4rem,3.2vw,2.3rem)/1.55 var(--head);color:var(--acc)}
+body.s5 .contact{text-align:left}
+body.s5 footer{text-align:center;border-top:1px solid var(--line)}
+@media (max-width:760px){body.s5 .hero{grid-template-columns:1fr}body.s5 .hero>div:first-child{order:0}body.s5 .pic{width:100%;max-width:300px;margin:auto;aspect-ratio:3/4}}
+
 /* quatrième style : voyage 3D. Le décor change au fil de la page, selon le métier. */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
 .souffle,.descendre{display:none}
@@ -91,7 +127,7 @@ body.s4 .about,body.s4 .contact{grid-template-columns:1fr}
 body.s4 iframe{height:220px;filter:saturate(.7) brightness(.9)}
 body.s4 footer{border-top:0;text-align:center}
 @media (max-width:760px){body.s4 section{margin-block:46vh}}
-@media (max-width:760px){.hero,.about,.contact{grid-template-columns:1fr}.pic{aspect-ratio:16/10}.gal{grid-template-columns:1fr 1fr}header.top .call{display:none}}
+@media (max-width:760px){.hero,.about,.contact{grid-template-columns:1fr}.pic{aspect-ratio:16/10}.gal{grid-template-columns:1fr 1fr}header.top .call{display:none}.zbar button{padding:6px 11px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}body.s4 .souffle{transition:none}}
 </style>
 </head>
@@ -103,13 +139,14 @@ body.s4 footer{border-top:0;text-align:center}
     <button type="button" data-s="s2" aria-pressed="false">Épuré</button>
     <button type="button" data-s="s3" aria-pressed="false">Sombre</button>
     <button type="button" data-s="s4" aria-pressed="false">Voyage 3D</button>
+    <button type="button" data-s="s5" aria-pressed="false" hidden>À votre image</button>
   </span>
 </div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main id="app"><div class="msg"><p>Chargement de votre maquette…</p></div></main>
 <div class="zcta" id="zcta" hidden>
   <h2>Cette maquette vous plaît ?</h2>
-  <p>Répondez à mon email, ou appelez le <a href="tel:+33689502366">06 89 50 23 66</a>. Tout se change : textes, photos, couleurs. Essayez les quatre styles avec les boutons en haut de la page.</p>
+  <p>Répondez à mon email, ou appelez le <a href="tel:+33689502366">06 89 50 23 66</a>. Tout se change : textes, photos, couleurs. Essayez tous les styles avec les boutons en haut de la page.</p>
   <p style="margin-top:8px;font-size:.9rem;opacity:.75">Les textes et les photos viennent de votre site actuel. <a href="https://zeone.net">zeone.net</a></p>
 </div>
 <script>
@@ -214,6 +251,10 @@ fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Auth
   var photo=https(d.image)||https((d.photos||[])[0]);
   var services=(d.titres||[]).slice(0,6);
   if(services.length<3)services=['Un travail soigné','Des conseils honnêtes','Un devis clair et rapide'];
+  var cartes=(d.piliers&&d.piliers.length)?d.piliers.map(function(x){return {t:dec(x.t),d:dec(x.d)}}):services.map(function(t){return {t:t,d:'Demandez un devis ou un conseil. Réponse rapide.'}});
+  var voeux=(d.voeux||[]).map(dec),valeurs=(d.valeurs||[]).map(dec);
+  if(d.palette){var P=d.palette,bs=document.querySelector('[data-s=s5]');bs.hidden=false;
+    var st=document.createElement('style');st.textContent='body.s5{'+['bg','ink','soft','acc','card','line'].filter(function(k){return /^#[0-9a-fA-F]{6}$/.test(P[k]||'')}).map(function(k){return '--'+k+':'+P[k]}).join(';')+'}';document.head.appendChild(st)}
   var textes=(d.textes||[]);
   var intro=d.description||(Mm+' à '+d.ville+'. Un savoir-faire reconnu, un accueil simple, et un vrai suivi.');
   var gal=(d.photos||[]).map(https).filter(Boolean).filter(function(u){return u!==photo}).slice(0,6);
@@ -222,18 +263,19 @@ fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Auth
   app.innerHTML=
   '<div class="wrap">'+
    '<header class="top"><div class="brand">'+(https(d.logo)?'<img src="'+esc(d.logo)+'" alt="'+esc(d.nom)+'" onerror="this.replaceWith(document.createTextNode(this.alt))">':esc(d.nom))+'</div>'+call+'</header>'+
-   '<div class="hero"><div><h1>'+esc(d.nom)+'</h1><p>'+esc(intro)+'</p><p class="souffle" id="souffle" aria-hidden="true">'+esc(TH.mot)+'</p><div class="ctas">'+call+'<a class="ghost" href="#contact">Nous trouver</a></div><p class="descendre" aria-hidden="true">Faites défiler la page ↓</p></div>'+
+   '<div class="hero"><div>'+(d.accroche?'<p class="accroche">'+esc(dec(d.accroche))+'</p>':'')+'<h1>'+esc(d.nom)+'</h1><p>'+esc(intro)+'</p><p class="souffle" id="souffle" aria-hidden="true">'+esc(TH.mot)+'</p><div class="ctas">'+call+'<a class="ghost" href="#contact">Nous trouver</a></div><p class="descendre" aria-hidden="true">Faites défiler la page ↓</p></div>'+
     '<div class="pic">'+(photo?'<img src="'+esc(photo)+'" alt="" onerror="this.remove()">':'')+'</div></div>'+
-   '<section><h2>Nos services</h2><div class="cards">'+
-     services.map(function(t){return '<div class="card"><h3>'+esc(t)+'</h3><p>Demandez un devis ou un conseil. Réponse rapide.</p></div>'}).join('')+'</div></section>'+
-   (textes.length?'<section><h2>À propos</h2><div class="about"><div>'+textes.slice(0,2).map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div><div>'+(textes[2]?'<p>'+esc(textes[2])+'</p>':'<p>Une entreprise de '+esc(d.ville)+', proche de ses clients.</p>')+'</div></div></section>':'')+
+   '<section><h2>'+esc(dec(d.titre_services)||'Nos services')+'</h2><div class="cards">'+
+     cartes.map(function(c){return '<div class="card"><h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p></div>'}).join('')+'</div></section>'+
+   (textes.length?'<section><h2>'+esc(dec(d.titre_apropos)||'À propos')+'</h2><div class="about"><div>'+textes.slice(0,2).map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div><div>'+(textes[2]?'<p>'+esc(textes[2])+'</p>':(valeurs.length?'':'<p>Une entreprise de '+esc(d.ville)+', proche de ses clients.</p>'))+(valeurs.length?'<p class="valeurs">'+esc(valeurs.join(', '))+'</p>':'')+'</div></div></section>':'')+
+   (voeux.length?'<section class="voeux">'+voeux.map(function(v){return '<p>'+esc(v)+'</p>'}).join('')+'</section>':'')+
    (gal.length>=2?'<section><h2>En images</h2><div class="gal">'+gal.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div></section>':'')+
    '<section id="contact"><h2>Contact</h2><div class="contact"><div><p>'+esc(d.nom)+'<br>'+esc(d.ville)+'</p>'+(tel?'<p style="margin-top:14px"><a class="big" href="'+esc(telHref)+'">'+esc(tel)+'</a></p>':'')+'</div><iframe src="'+esc(carte)+'" loading="lazy" title="Carte"></iframe></div></section>'+
    '<footer>© '+new Date().getFullYear()+' '+esc(d.nom)+' · '+esc(d.ville)+'</footer>'+
   '</div>'+(tel?'<a class="call fab" href="'+esc(telHref)+'">Appeler</a>':'');
   document.getElementById('zcta').hidden=false;
   voyage=creerVoyage(TH);
-  var s0=(location.search.match(/[?&]s=([1-4])/)||[])[1];if(s0)style('s'+s0);
+  var s0=(location.search.match(/[?&]s=([1-5])/)||[])[1];if(s0&&(s0!=='5'||d.palette))style('s'+s0);
 }).catch(function(){app.innerHTML='<div class="msg"><p>Cette maquette est introuvable. Écrivez à zeonevolution@proton.me.</p></div>'});
 })();
 </script>
