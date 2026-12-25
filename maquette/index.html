@@ -103,6 +103,8 @@ body.s5 .contact{text-align:left}
 body.s5 footer{text-align:center;border-top:1px solid var(--line)}
 @media (max-width:760px){body.s5 .hero{grid-template-columns:1fr}body.s5 .hero>div:first-child{order:0}body.s5 .pic{width:100%;max-width:300px;margin:auto;aspect-ratio:3/4}}
 
+.etape{display:none}
+
 /* quatrième style : voyage 3D. Le décor change au fil de la page, selon le métier. */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
 .souffle,.descendre{display:none}
@@ -126,6 +128,25 @@ body.s4 .cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 body.s4 .about,body.s4 .contact{grid-template-columns:1fr}
 body.s4 iframe{height:220px;filter:saturate(.7) brightness(.9)}
 body.s4 footer{border-top:0;text-align:center}
+body.s4 .etape{display:block;text-align:center;max-width:470px}
+body.s4 .etape .num{font:600 .8rem Manrope,sans-serif;letter-spacing:.08em;color:var(--soft);margin-bottom:10px}
+body.s4 .etape h2{font-style:italic;font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:14px;color:var(--acc)}
+body.s4 .etape p{font-size:1.08rem}
+/* voyage clair : les couleurs et les polices du site du client */
+body.s4.clair{--card:rgba(255,255,255,.74);--line:rgba(60,30,30,.14);--head:"Playfair Display",Georgia,serif;font-family:Lora,Georgia,serif}
+body.s4.clair .call{color:#fff;border-radius:3px;font-family:Manrope,sans-serif;font-weight:600}
+body.s4.clair .ghost{border-radius:3px;font-family:Manrope,sans-serif;background:rgba(255,255,255,.6)}
+body.s4.clair .brand{font-style:italic;font-weight:400;font-size:1.4rem;color:var(--acc)}
+body.s4.clair .hero h1{color:var(--acc);text-shadow:0 0 28px var(--bg),0 0 12px var(--bg)}
+body.s4.clair .hero p{text-shadow:0 0 14px var(--bg),0 0 6px var(--bg);opacity:1}
+body.s4.clair .accroche{font:italic 400 clamp(1.3rem,2.6vw,1.9rem) var(--head)}
+body.s4.clair section{box-shadow:0 30px 70px -30px rgba(60,20,20,.35)}
+body.s4.clair section h2{font-weight:400;color:var(--acc)}
+body.s4.clair .card{background:rgba(255,255,255,.55)}
+body.s4.clair .card h3{font-weight:400;font-size:1.3rem;color:var(--acc)}
+body.s4.clair .voeux p{font:italic 400 clamp(1.3rem,2.8vw,1.9rem)/1.55 var(--head);color:var(--acc)}
+body.s4.clair .galerie{display:none}
+body.s4.clair iframe{filter:none}
 @media (max-width:760px){body.s4 section{margin-block:46vh}}
 @media (max-width:760px){.hero,.about,.contact{grid-template-columns:1fr}.pic{aspect-ratio:16/10}.gal{grid-template-columns:1fr 1fr}header.top .call{display:none}.zbar button{padding:6px 11px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}body.s4 .souffle{transition:none}}
@@ -163,8 +184,14 @@ document.querySelectorAll('.zbar button').forEach(function(b){b.addEventListener
 
 /* ---------- style « Voyage 3D » ---------- */
 // Le décor dépend du métier : souffle (bien-être), feu (cuisine), matière (artisans), lumière (autres).
-function theme(m){
+function melange(a,b,t){function c(x,i){return parseInt(x.slice(1+2*i,3+2*i),16)}var o='#';for(var i=0;i<3;i++){o+=('0'+Math.round(c(a,i)+(c(b,i)-c(a,i))*t).toString(16)).slice(-2)}return o}
+function theme(m,d){
   m=(m||'').toLowerCase();
+  var P=d&&d.palette,ok=function(x){return /^#[0-9a-fA-F]{6}$/.test(x||'')};
+  // Le client a une palette : le voyage prend ses couleurs. Avec des étapes, le décor suit les étapes une à une.
+  if(P&&ok(P.bg)&&ok(P.acc)&&d.voyage&&d.voyage.length){var et=true;
+    return {nom:'souffle',clair:true,direct:!!et,mot:'Inspirez…',c1:P.acc,c2:melange(P.acc,P.bg,.45),acc:P.acc,g1:P.bg,g2:melange(P.bg,P.acc,.1),
+      formes:et?['sphere','vague','assise','lotus','rayons','anneau','helice','soleil','soleil']:['sphere','vague','lotus','anneau','soleil']}}
   if(/sophro|yoga|ostéo|osteo|kiné|kine|beaut|massage|bien-être|sport|toilett|coiff|optic/.test(m))
     return {nom:'souffle',mot:'Inspirez…',c1:'#8FD3FF',c2:'#F7C9A0',acc:'#F7C9A0',g1:'#050A1C',g2:'#1B2350',formes:['sphere','vague','lotus','anneau','soleil']};
   if(/restaur|boulang|pâtiss|patiss|pizz|crêp|crep|traiteur|bouch|cav|hôtel|hotel|gîte|gite|chambre/.test(m))
@@ -175,7 +202,7 @@ function theme(m){
 }
 function creerVoyage(TH){
   var cv=document.getElementById('sky'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var pret=false,actif=false,charge=false,raf=0,R,S,C,G,geo,pos,F=[],N=innerWidth<760?5200:9500,etape=0,cible=0,decal=0;
+  var pret=false,actif=false,charge=false,raf=0,R,S,C,G,geo,pos,F=[],N=innerWidth<760?5200:9500,etape=0,cible=0,decal=0,haut=0,ech=1,echC=1;
   function r(){return Math.random()}
   var FORMES={
     sphere:function(i){var y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),a=i*2.399963,k=1.55+r()*.07;return [Math.cos(a)*q*k,y*k,Math.sin(a)*q*k]},
@@ -186,6 +213,13 @@ function creerVoyage(TH){
     soleil:function(i){if(i%10<3)return [(r()-.5)*7.5,-1.05+(r()-.5)*.03,(r()-.5)*.5];var a=r()*6.2832,k=1.05*Math.sqrt(r());return [Math.cos(a)*k,.25+Math.sin(a)*k,(r()-.5)*.1]},
     flamme:function(){var u=r(),a=r()*6.2832,k=.95*Math.pow(Math.sin(3.1416*u),.8)*(1-.55*u)*Math.sqrt(r());return [Math.cos(a)*k,u*2.8-1.4,Math.sin(a)*k]},
     galaxie:function(i){var u=Math.pow(r(),.6),a=u*7+(i%3)*2.0944+(r()-.5)*.5;return [Math.cos(a)*u*2.1,(r()-.5)*.14,Math.sin(a)*u*2.1]},
+    assise:function(i){var k=i%20,a=r()*6.2832,b=Math.acos(2*r()-1),sx=Math.sin(b)*Math.cos(a),sy=Math.cos(b),sz=Math.sin(b)*Math.sin(a);
+      if(k<3)return [sx*.26,1.12+sy*.28,sz*.26];
+      if(k<9)return [sx*.42,.38+sy*.62,sz*.27];
+      if(k<16)return [sx*1.05,-.4+sy*.2,.12+sz*.5];
+      var s=k%2?1:-1,t=r(),e=Math.sin(3.1416*t)*.16;return [s*(.42+.4*t+e)+(r()-.5)*.07,.78-1.05*t+(r()-.5)*.07,.28*t+(r()-.5)*.07]},
+    rayons:function(i){if(i%4===0){var a=r()*6.2832,b=Math.acos(2*r()-1),q=.36*Math.cbrt(r());return [q*Math.sin(b)*Math.cos(a),q*Math.cos(b),q*Math.sin(b)*Math.sin(a)]}
+      var n=i%24,g=n/24*6.2832,u=.55+r()*(n%2?1.9:1.3);return [Math.cos(g)*u+(r()-.5)*.03,Math.sin(g)*u+(r()-.5)*.03,(r()-.5)*.06]},
     maison:function(i){var x=(r()-.5)*2.2,z=(r()-.5)*1.5;if(i%5<2){var s=i%2?1:-1,t=r();return [s*1.1*(1-t),.35+t*.9,z]}
       var f=i%4;if(f===0)return [x,(r()-.5)*1.5-.4,.75];if(f===1)return [x,(r()-.5)*1.5-.4,-.75];if(f===2)return [1.1,(r()-.5)*1.5-.4,z];return [-1.1,(r()-.5)*1.5-.4,z]}
   };
@@ -199,18 +233,18 @@ function creerVoyage(TH){
     geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
     var k=document.createElement('canvas');k.width=k.height=64;var x=k.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
     g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
-    var mat=new THREE.PointsMaterial({size:.055,map:new THREE.CanvasTexture(k),vertexColors:true,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending});
+    var mat=new THREE.PointsMaterial({size:TH.clair?.05:.055,map:new THREE.CanvasTexture(k),vertexColors:true,transparent:true,opacity:TH.clair?.8:.9,depthWrite:false,blending:TH.clair?THREE.NormalBlending:THREE.AdditiveBlending});
     G=new THREE.Points(geo,mat);S.add(G);taille();pret=true;
   }
   function taille(){if(!R)return;R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
   // À quel chapitre de la page est-on ? 0 = haut de page. Le décor suit.
   function mesure(){
-    var ch=[document.querySelector('.hero')].concat([].slice.call(document.querySelectorAll('#app section'))).filter(Boolean);
+    var ch=[document.querySelector('.hero')].concat([].slice.call(document.querySelectorAll('#app section'))).filter(function(e){return e&&e.offsetParent!==null});
     var p=scrollY+innerHeight/2,c=ch.map(function(e){var b=e.getBoundingClientRect();return b.top+scrollY+b.height/2}),k=0;
     while(k<c.length-2&&p>c[k+1])k++;
     var t=c.length>1?Math.max(0,Math.min(1,(p-c[k])/(c[k+1]-c[k]))):0;t=t*t*(3-2*t);
-    cible=(k+t)*(F.length-1)/Math.max(1,c.length-1);
-    var cote=Math.round(k+t)%2;decal=innerWidth<900||k+t<.5?0:(cote?1.25:-1.25);
+    cible=TH.direct?Math.min(F.length-1,k+t):(k+t)*(F.length-1)/Math.max(1,c.length-1);
+    var cote=Math.round(k+t)%2;var etroit=innerWidth<900,bas=k+t>=.5;decal=etroit||!bas?0:(cote?-1.3:1.3);haut=etroit&&bas?2.15:0;echC=etroit&&bas?.7:1;
   }
   function image(ms){
     if(!pret)return;var T=ms/1000;
@@ -223,7 +257,7 @@ function creerVoyage(TH){
       var el=document.getElementById('souffle'),mot=in_?'Inspirez…':'Expirez…';if(el&&el.textContent!==mot)el.textContent=mot}
     if(TH.nom==='feu'&&!calme)s=1+.03*Math.sin(T*5.3)*Math.sin(T*1.7);
     G.scale.setScalar(s);G.rotation.y=calme?.25:.38*Math.sin(T*.16);G.rotation.x=.12+.05*Math.sin(T*.2);
-    G.position.x+=(decal-G.position.x)*(calme?1:.05);
+    G.position.x+=(decal-G.position.x)*(calme?1:.05);G.position.y+=(haut-G.position.y)*(calme?1:.05);ech+=(echC-ech)*(calme?1:.05);G.scale.setScalar(s*ech);
     R.render(S,C);
   }
   function boucle(ms){if(!actif)return;mesure();image(ms);if(!calme)raf=requestAnimationFrame(boucle)}
@@ -233,7 +267,7 @@ function creerVoyage(TH){
     actif=on;cancelAnimationFrame(raf);
     var b=document.body.style;
     if(!on){['--acc','--g1','--g2'].forEach(function(v){b.removeProperty(v)});return}
-    b.setProperty('--acc',TH.acc);b.setProperty('--g1',TH.g1);b.setProperty('--g2',TH.g2);
+    b.setProperty('--acc',TH.acc);b.setProperty('--g1',TH.g1);b.setProperty('--g2',TH.g2);if(TH.clair)document.body.classList.add('clair');
     if(pret){raf=requestAnimationFrame(boucle);return}
     if(charge)return;charge=true;
     var sc=document.createElement('script');sc.src='three.min.js';sc.onload=function(){init();if(actif)raf=requestAnimationFrame(boucle)};document.head.appendChild(sc);
@@ -247,14 +281,14 @@ fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Auth
   d.description=dec(d.description);d.titres=(d.titres||[]).map(dec);d.textes=(d.textes||[]).map(dec);
   document.title=d.nom+' – maquette';
   var tel=d.tel||'',telHref='tel:'+tel.replace(/[^0-9+]/g,''),M=d.metier||'',Mm=M.charAt(0).toUpperCase()+M.slice(1);
-  var TH=theme(M);
+  var TH=theme(M,d);
   var photo=https(d.image)||https((d.photos||[])[0]);
   var services=(d.titres||[]).slice(0,6);
   if(services.length<3)services=['Un travail soigné','Des conseils honnêtes','Un devis clair et rapide'];
   var cartes=(d.piliers&&d.piliers.length)?d.piliers.map(function(x){return {t:dec(x.t),d:dec(x.d)}}):services.map(function(t){return {t:t,d:'Demandez un devis ou un conseil. Réponse rapide.'}});
   var voeux=(d.voeux||[]).map(dec),valeurs=(d.valeurs||[]).map(dec);
   if(d.palette){var P=d.palette,bs=document.querySelector('[data-s=s5]');bs.hidden=false;
-    var st=document.createElement('style');st.textContent='body.s5{'+['bg','ink','soft','acc','card','line'].filter(function(k){return /^#[0-9a-fA-F]{6}$/.test(P[k]||'')}).map(function(k){return '--'+k+':'+P[k]}).join(';')+'}';document.head.appendChild(st)}
+    var st=document.createElement('style');var regle=function(ks){return ks.filter(function(k){return /^#[0-9a-fA-F]{6}$/.test(P[k]||'')}).map(function(k){return '--'+k+':'+P[k]}).join(';')};st.textContent='body.s5{'+regle(['bg','ink','soft','acc','card','line'])+'}body.s4.clair{'+regle(['bg','ink','soft'])+'}';document.head.appendChild(st)}
   var textes=(d.textes||[]);
   var intro=d.description||(Mm+' à '+d.ville+'. Un savoir-faire reconnu, un accueil simple, et un vrai suivi.');
   var gal=(d.photos||[]).map(https).filter(Boolean).filter(function(u){return u!==photo}).slice(0,6);
@@ -265,11 +299,12 @@ fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Auth
    '<header class="top"><div class="brand">'+(https(d.logo)?'<img src="'+esc(d.logo)+'" alt="'+esc(d.nom)+'" onerror="this.replaceWith(document.createTextNode(this.alt))">':esc(d.nom))+'</div>'+call+'</header>'+
    '<div class="hero"><div>'+(d.accroche?'<p class="accroche">'+esc(dec(d.accroche))+'</p>':'')+'<h1>'+esc(d.nom)+'</h1><p>'+esc(intro)+'</p><p class="souffle" id="souffle" aria-hidden="true">'+esc(TH.mot)+'</p><div class="ctas">'+call+'<a class="ghost" href="#contact">Nous trouver</a></div><p class="descendre" aria-hidden="true">Faites défiler la page ↓</p></div>'+
     '<div class="pic">'+(photo?'<img src="'+esc(photo)+'" alt="" onerror="this.remove()">':'')+'</div></div>'+
+   (d.voyage||[]).map(function(e,i,a){return '<section class="etape"><p class="num">Étape '+(i+1)+' sur '+a.length+'</p><h2>'+esc(dec(e.t))+'</h2><p>'+esc(dec(e.d))+'</p></section>'}).join('')+
    '<section><h2>'+esc(dec(d.titre_services)||'Nos services')+'</h2><div class="cards">'+
      cartes.map(function(c){return '<div class="card"><h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p></div>'}).join('')+'</div></section>'+
    (textes.length?'<section><h2>'+esc(dec(d.titre_apropos)||'À propos')+'</h2><div class="about"><div>'+textes.slice(0,2).map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div><div>'+(textes[2]?'<p>'+esc(textes[2])+'</p>':(valeurs.length?'':'<p>Une entreprise de '+esc(d.ville)+', proche de ses clients.</p>'))+(valeurs.length?'<p class="valeurs">'+esc(valeurs.join(', '))+'</p>':'')+'</div></div></section>':'')+
    (voeux.length?'<section class="voeux">'+voeux.map(function(v){return '<p>'+esc(v)+'</p>'}).join('')+'</section>':'')+
-   (gal.length>=2?'<section><h2>En images</h2><div class="gal">'+gal.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div></section>':'')+
+   (gal.length>=2?'<section class="galerie"><h2>En images</h2><div class="gal">'+gal.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div></section>':'')+
    '<section id="contact"><h2>Contact</h2><div class="contact"><div><p>'+esc(d.nom)+'<br>'+esc(d.ville)+'</p>'+(tel?'<p style="margin-top:14px"><a class="big" href="'+esc(telHref)+'">'+esc(tel)+'</a></p>':'')+'</div><iframe src="'+esc(carte)+'" loading="lazy" title="Carte"></iframe></div></section>'+
    '<footer>© '+new Date().getFullYear()+' '+esc(d.nom)+' · '+esc(d.ville)+'</footer>'+
   '</div>'+(tel?'<a class="call fab" href="'+esc(telHref)+'">Appeler</a>':'');
