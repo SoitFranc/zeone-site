@@ -62,12 +62,37 @@ section h2{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:22px}
 iframe{width:100%;height:300px;border:0;border-radius:var(--rad)}
 footer{padding:28px 0 90px;color:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
 .fab{position:fixed;right:16px;bottom:16px;z-index:15}
-.zcta{background:#100D2E;color:#ECE9F7;text-align:center;padding:34px 20px;font-family:Manrope,sans-serif}
+.zcta{position:relative;z-index:2;background:#100D2E;color:#ECE9F7;text-align:center;padding:34px 20px;font-family:Manrope,sans-serif}
 .zcta h2{font:800 1.5rem Manrope,sans-serif;margin-bottom:8px;color:#fff}
 .zcta a{color:#F2D28B;font-weight:800}
 .msg{min-height:70vh;display:grid;place-items:center;text-align:center;padding:40px}
+
+/* quatrième style : voyage 3D. Le décor change au fil de la page, selon le métier. */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
+.souffle,.descendre{display:none}
+body.s4{--bg:#070B1A;--ink:#F4F1EA;--soft:#C2C7D8;--acc:#F2C879;--card:rgba(10,15,34,.58);--line:rgba(255,255,255,.16);--head:Fraunces,Georgia,serif;--rad:22px;--g1:#050A1C;--g2:#1B2350;
+  background:linear-gradient(180deg,var(--g1),var(--g2)) fixed}
+body.s4 #sky{display:block}
+body.s4 #app{position:relative;z-index:1}
+body.s4 .call{color:#0A0F22}
+body.s4 .hero{min-height:calc(100vh - 150px);grid-template-columns:1fr;text-align:center;justify-items:center;align-content:center}
+body.s4 .hero .pic{display:none}
+body.s4 .hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:400;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+body.s4 .hero p{margin-inline:auto;color:var(--ink);opacity:.9;text-shadow:0 1px 18px rgba(0,0,0,.5)}
+body.s4 .hero .ctas{justify-content:center}
+body.s4 .souffle{display:block;margin-top:26px;font:400 1.05rem var(--head);letter-spacing:.18em;color:var(--acc);min-height:1.6em;transition:opacity 1.2s}
+body.s4 .descendre{display:block;margin-top:14px;font-size:.85rem;color:var(--soft)}
+body.s4 section{border-top:0;max-width:560px;margin-block:38vh;padding:clamp(24px,4vw,42px);background:var(--card);border:1px solid var(--line);border-radius:var(--rad);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+body.s4 section:nth-of-type(odd){margin-left:auto}
+body.s4 .card{background:rgba(255,255,255,.06);border-color:var(--line)}
+body.s4 .cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+body.s4 .about,body.s4 .contact{grid-template-columns:1fr}
+body.s4 iframe{height:220px;filter:saturate(.7) brightness(.9)}
+body.s4 footer{border-top:0;text-align:center}
+@media (max-width:760px){body.s4 section{margin-block:46vh}}
 @media (max-width:760px){.hero,.about,.contact{grid-template-columns:1fr}.pic{aspect-ratio:16/10}.gal{grid-template-columns:1fr 1fr}header.top .call{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}body.s4 .souffle{transition:none}}
 </style>
 </head>
 <body class="s1">
@@ -77,12 +102,14 @@ footer{padding:28px 0 90px;color:var(--soft);font-size:.9rem;border-top:1px soli
     <button type="button" data-s="s1" aria-pressed="true">Chaleureux</button>
     <button type="button" data-s="s2" aria-pressed="false">Épuré</button>
     <button type="button" data-s="s3" aria-pressed="false">Sombre</button>
+    <button type="button" data-s="s4" aria-pressed="false">Voyage 3D</button>
   </span>
 </div>
+<canvas id="sky" aria-hidden="true"></canvas>
 <main id="app"><div class="msg"><p>Chargement de votre maquette…</p></div></main>
 <div class="zcta" id="zcta" hidden>
   <h2>Cette maquette vous plaît ?</h2>
-  <p>Répondez à mon email, ou appelez le <a href="tel:+33689502366">06 89 50 23 66</a>. Tout se change : textes, photos, couleurs.</p>
+  <p>Répondez à mon email, ou appelez le <a href="tel:+33689502366">06 89 50 23 66</a>. Tout se change : textes, photos, couleurs. Essayez les quatre styles avec les boutons en haut de la page.</p>
   <p style="margin-top:8px;font-size:.9rem;opacity:.75">Les textes et les photos viennent de votre site actuel. <a href="https://zeone.net">zeone.net</a></p>
 </div>
 <script>
@@ -92,8 +119,89 @@ var app=document.getElementById('app');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function https(u){return /^https:\/\//.test(u||'')?u:''}
 function dec(x){var t=document.createElement('textarea');t.innerHTML=String(x==null?'':x);return t.value.replace(/\s+/g,' ').trim()}
-document.querySelectorAll('.zbar button').forEach(function(b){b.addEventListener('click',function(){
-  document.body.className=b.dataset.s;document.querySelectorAll('.zbar button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+var voyage=null;
+function style(s){document.body.className=s;document.querySelectorAll('.zbar button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.s===s)});
+  if(voyage)voyage(s==='s4');window.scrollTo(0,0)}
+document.querySelectorAll('.zbar button').forEach(function(b){b.addEventListener('click',function(){style(b.dataset.s)})});
+
+/* ---------- style « Voyage 3D » ---------- */
+// Le décor dépend du métier : souffle (bien-être), feu (cuisine), matière (artisans), lumière (autres).
+function theme(m){
+  m=(m||'').toLowerCase();
+  if(/sophro|yoga|ostéo|osteo|kiné|kine|beaut|massage|bien-être|sport|toilett|coiff|optic/.test(m))
+    return {nom:'souffle',mot:'Inspirez…',c1:'#8FD3FF',c2:'#F7C9A0',acc:'#F7C9A0',g1:'#050A1C',g2:'#1B2350',formes:['sphere','vague','lotus','anneau','soleil']};
+  if(/restaur|boulang|pâtiss|patiss|pizz|crêp|crep|traiteur|bouch|cav|hôtel|hotel|gîte|gite|chambre/.test(m))
+    return {nom:'feu',mot:'Ici, tout commence par le goût.',c1:'#FFC46B',c2:'#FF7A52',acc:'#FFC46B',g1:'#140806',g2:'#3A160D',formes:['flamme','anneau','helice','galaxie','soleil']};
+  if(/plomb|électr|electr|menuis|couvr|paysag|peintre|maçon|macon|chauff|serrur|carrel|ébén|eben|tapiss|piscin|garage|nettoy|déménag|demenag/.test(m))
+    return {nom:'matiere',mot:'Du plan à la finition.',c1:'#7FE0C9',c2:'#EDE6C6',acc:'#7FE0C9',g1:'#05100E',g2:'#113029',formes:['maison','vague','helice','anneau','sphere']};
+  return {nom:'lumiere',mot:'Bienvenue.',c1:'#C9B6FF',c2:'#F2C879',acc:'#F2C879',g1:'#0A0820',g2:'#231B4F',formes:['sphere','helice','galaxie','anneau','soleil']};
+}
+function creerVoyage(TH){
+  var cv=document.getElementById('sky'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var pret=false,actif=false,charge=false,raf=0,R,S,C,G,geo,pos,F=[],N=innerWidth<760?5200:9500,etape=0,cible=0,decal=0;
+  function r(){return Math.random()}
+  var FORMES={
+    sphere:function(i){var y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),a=i*2.399963,k=1.55+r()*.07;return [Math.cos(a)*q*k,y*k,Math.sin(a)*q*k]},
+    vague:function(){var x=(r()-.5)*7,z=(r()-.5)*4;return [x,.28*Math.sin(1.7*x)+.2*Math.cos(2.3*z)-.7,z]},
+    lotus:function(){var a=r()*6.2832,u=Math.sqrt(r()),k=(.3+1.35*Math.abs(Math.cos(2.5*a)))*u;return [Math.cos(a)*k,1.1*u*u-.7,Math.sin(a)*k]},
+    helice:function(i){var t=r()*2-1,a=t*9+(i%2)*3.1416;return [Math.cos(a)*.95+(r()-.5)*.08,t*1.9,Math.sin(a)*.95+(r()-.5)*.08]},
+    anneau:function(){var a=r()*6.2832,b=r()*6.2832,q=.16*Math.sqrt(r());return [(1.6+q*Math.cos(b))*Math.cos(a),(1.6+q*Math.cos(b))*Math.sin(a),q*Math.sin(b)]},
+    soleil:function(i){if(i%10<3)return [(r()-.5)*7.5,-1.05+(r()-.5)*.03,(r()-.5)*.5];var a=r()*6.2832,k=1.05*Math.sqrt(r());return [Math.cos(a)*k,.25+Math.sin(a)*k,(r()-.5)*.1]},
+    flamme:function(){var u=r(),a=r()*6.2832,k=.95*Math.pow(Math.sin(3.1416*u),.8)*(1-.55*u)*Math.sqrt(r());return [Math.cos(a)*k,u*2.8-1.4,Math.sin(a)*k]},
+    galaxie:function(i){var u=Math.pow(r(),.6),a=u*7+(i%3)*2.0944+(r()-.5)*.5;return [Math.cos(a)*u*2.1,(r()-.5)*.14,Math.sin(a)*u*2.1]},
+    maison:function(i){var x=(r()-.5)*2.2,z=(r()-.5)*1.5;if(i%5<2){var s=i%2?1:-1,t=r();return [s*1.1*(1-t),.35+t*.9,z]}
+      var f=i%4;if(f===0)return [x,(r()-.5)*1.5-.4,.75];if(f===1)return [x,(r()-.5)*1.5-.4,-.75];if(f===2)return [1.1,(r()-.5)*1.5-.4,z];return [-1.1,(r()-.5)*1.5-.4,z]}
+  };
+  function init(){
+    try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:false})}catch(e){return}
+    R.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
+    S=new THREE.Scene();C=new THREE.PerspectiveCamera(innerWidth<760?62:50,1,.1,50);C.position.z=innerWidth<760?6.6:5.4;
+    TH.formes.forEach(function(n){var a=new Float32Array(N*3),f=FORMES[n];for(var i=0;i<N;i++){var p=f(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}F.push(a)});
+    pos=new Float32Array(F[0]);var col=new Float32Array(N*3),a=new THREE.Color(TH.c1),b=new THREE.Color(TH.c2);
+    for(var i=0;i<N;i++){var t=r(),c=a.clone().lerp(b,t);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+    geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+    var k=document.createElement('canvas');k.width=k.height=64;var x=k.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+    var mat=new THREE.PointsMaterial({size:.055,map:new THREE.CanvasTexture(k),vertexColors:true,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending});
+    G=new THREE.Points(geo,mat);S.add(G);taille();pret=true;
+  }
+  function taille(){if(!R)return;R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+  // À quel chapitre de la page est-on ? 0 = haut de page. Le décor suit.
+  function mesure(){
+    var ch=[document.querySelector('.hero')].concat([].slice.call(document.querySelectorAll('#app section'))).filter(Boolean);
+    var p=scrollY+innerHeight/2,c=ch.map(function(e){var b=e.getBoundingClientRect();return b.top+scrollY+b.height/2}),k=0;
+    while(k<c.length-2&&p>c[k+1])k++;
+    var t=c.length>1?Math.max(0,Math.min(1,(p-c[k])/(c[k+1]-c[k]))):0;t=t*t*(3-2*t);
+    cible=(k+t)*(F.length-1)/Math.max(1,c.length-1);
+    var cote=Math.round(k+t)%2;decal=innerWidth<900||k+t<.5?0:(cote?1.25:-1.25);
+  }
+  function image(ms){
+    if(!pret)return;var T=ms/1000;
+    etape+=(cible-etape)*(calme?1:.07);
+    var i=Math.min(F.length-2,Math.floor(etape)),m=Math.max(0,Math.min(1,etape-i)),A=F[i],B=F[i+1],n=N*3,w=calme?0:.035;
+    for(var j=0;j<n;j+=3){pos[j]=A[j]+(B[j]-A[j])*m;pos[j+1]=A[j+1]+(B[j+1]-A[j+1])*m+w*Math.sin(T*.9+j*.011);pos[j+2]=A[j+2]+(B[j+2]-A[j+2])*m}
+    geo.attributes.position.needsUpdate=true;
+    var s=1;
+    if(TH.nom==='souffle'&&!calme){var c=T%10,in_=c<4;s=in_?.9+.24*(.5-.5*Math.cos(3.1416*c/4)):1.14-.24*(.5-.5*Math.cos(3.1416*(c-4)/6));
+      var el=document.getElementById('souffle'),mot=in_?'Inspirez…':'Expirez…';if(el&&el.textContent!==mot)el.textContent=mot}
+    if(TH.nom==='feu'&&!calme)s=1+.03*Math.sin(T*5.3)*Math.sin(T*1.7);
+    G.scale.setScalar(s);G.rotation.y=calme?.25:.38*Math.sin(T*.16);G.rotation.x=.12+.05*Math.sin(T*.2);
+    G.position.x+=(decal-G.position.x)*(calme?1:.05);
+    R.render(S,C);
+  }
+  function boucle(ms){if(!actif)return;mesure();image(ms);if(!calme)raf=requestAnimationFrame(boucle)}
+  addEventListener('resize',function(){taille();if(actif&&calme)boucle(0)});
+  addEventListener('scroll',function(){if(actif&&calme)boucle(0)},{passive:true});
+  return function(on){
+    actif=on;cancelAnimationFrame(raf);
+    var b=document.body.style;
+    if(!on){['--acc','--g1','--g2'].forEach(function(v){b.removeProperty(v)});return}
+    b.setProperty('--acc',TH.acc);b.setProperty('--g1',TH.g1);b.setProperty('--g2',TH.g2);
+    if(pret){raf=requestAnimationFrame(boucle);return}
+    if(charge)return;charge=true;
+    var sc=document.createElement('script');sc.src='three.min.js';sc.onload=function(){init();if(actif)raf=requestAnimationFrame(boucle)};document.head.appendChild(sc);
+  };
+}
 var token=(location.search.match(/[?&]m=([A-Za-z0-9]{8,40})/)||[])[1];
 if(!token){app.innerHTML='<div class="msg"><p>Ce lien de maquette est incomplet. Écrivez à zeonevolution@proton.me.</p></div>';return}
 fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})})
@@ -102,6 +210,7 @@ fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Auth
   d.description=dec(d.description);d.titres=(d.titres||[]).map(dec);d.textes=(d.textes||[]).map(dec);
   document.title=d.nom+' – maquette';
   var tel=d.tel||'',telHref='tel:'+tel.replace(/[^0-9+]/g,''),M=d.metier||'',Mm=M.charAt(0).toUpperCase()+M.slice(1);
+  var TH=theme(M);
   var photo=https(d.image)||https((d.photos||[])[0]);
   var services=(d.titres||[]).slice(0,6);
   if(services.length<3)services=['Un travail soigné','Des conseils honnêtes','Un devis clair et rapide'];
@@ -113,7 +222,7 @@ fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Auth
   app.innerHTML=
   '<div class="wrap">'+
    '<header class="top"><div class="brand">'+(https(d.logo)?'<img src="'+esc(d.logo)+'" alt="'+esc(d.nom)+'" onerror="this.replaceWith(document.createTextNode(this.alt))">':esc(d.nom))+'</div>'+call+'</header>'+
-   '<div class="hero"><div><h1>'+esc(d.nom)+'</h1><p>'+esc(intro)+'</p><div class="ctas">'+call+'<a class="ghost" href="#contact">Nous trouver</a></div></div>'+
+   '<div class="hero"><div><h1>'+esc(d.nom)+'</h1><p>'+esc(intro)+'</p><p class="souffle" id="souffle" aria-hidden="true">'+esc(TH.mot)+'</p><div class="ctas">'+call+'<a class="ghost" href="#contact">Nous trouver</a></div><p class="descendre" aria-hidden="true">Faites défiler la page ↓</p></div>'+
     '<div class="pic">'+(photo?'<img src="'+esc(photo)+'" alt="" onerror="this.remove()">':'')+'</div></div>'+
    '<section><h2>Nos services</h2><div class="cards">'+
      services.map(function(t){return '<div class="card"><h3>'+esc(t)+'</h3><p>Demandez un devis ou un conseil. Réponse rapide.</p></div>'}).join('')+'</div></section>'+
@@ -123,6 +232,8 @@ fetch(SUPA+'/rest/v1/rpc/zeone_maquette',{method:'POST',headers:{apikey:KEY,Auth
    '<footer>© '+new Date().getFullYear()+' '+esc(d.nom)+' · '+esc(d.ville)+'</footer>'+
   '</div>'+(tel?'<a class="call fab" href="'+esc(telHref)+'">Appeler</a>':'');
   document.getElementById('zcta').hidden=false;
+  voyage=creerVoyage(TH);
+  var s0=(location.search.match(/[?&]s=([1-4])/)||[])[1];if(s0)style('s'+s0);
 }).catch(function(){app.innerHTML='<div class="msg"><p>Cette maquette est introuvable. Écrivez à zeonevolution@proton.me.</p></div>'});
 })();
 </script>
